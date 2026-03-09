@@ -1,8 +1,8 @@
 import { createBrowserRouter, Navigate  } from 'react-router-dom';
-import App from '../App';
 import Login from '../pages/Login';
 import Faculty from '../pages/Faculty';
 import Student from '../pages/Student';
+import Attendance from '../pages/Attendance';
 
 const router = createBrowserRouter([
     {
@@ -20,6 +20,14 @@ const router = createBrowserRouter([
     {
         path: '/student/:username',
         element: <Student />,
+    },
+    {
+        path: '/login/attendance/:sessionId',
+        element: <Attendance />,
+    },
+    {
+        path: '*',
+        element: <div>404 Page Not Found</div>,
     },
 
 ])

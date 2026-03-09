@@ -1,4 +1,4 @@
-// src/pages/Login.jsx
+
 import '../styles/Login.css';
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -20,11 +20,13 @@ function Login() {
             });
 
             const user = res.data.user;
+            const token = res.data.token;
 
-            // Store user in localStorage for persistence
             localStorage.setItem("user", JSON.stringify(user));
+            localStorage.setItem("token", token);
 
-            // Show success message and redirect
+            const sessionId = localStorage.getItem("attendanceSession");
+
             if (user.isFaculty === 1) {
                 Swal.fire({
                     title: res.data.message,
@@ -35,14 +37,26 @@ function Login() {
                     navigate("/faculty", { state: { user } });
                 });
             } else {
-                Swal.fire({
-                    title: res.data.message,
-                    icon: "success",
-                    timer: 1500,
-                    showConfirmButton: false
-                }).then(() => {
-                    navigate(`/student/${user.username}`, { state: { user } });
-                });
+                if(sessionId) {
+                    Swal.fire({
+                        title: res.data.message,
+                        icon: "info",
+                        timer: 1500,
+                        showConfirmButton: false
+                    }).then(() => {
+                        navigate(`/attendance/${sessionId}`, { state: { user } });
+                        localStorage.removeItem("attendanceSession");
+                    });
+                } else {
+                    Swal.fire({
+                        title: res.data.message,
+                        icon: "success",
+                        timer: 1500,
+                        showConfirmButton: false
+                    }).then(() => {
+                        navigate(`/student/${user.username}`, { state: { user } });
+                    });
+                }
             }
 
         } catch (err) {

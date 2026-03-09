@@ -22,9 +22,25 @@
 }
 
 .student-info {
-    margin-top: 10px;
+    margin-top: 20px;
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: 150px 20px auto;
+    margin: 8px 0;
+}
+
+.label {
+    font-weight: bold;
+}
+
+.colon {
     text-align: center;
-    line-height: 0.8;
+}
+
+.value {
+    text-align: left;
 }
 
 p {

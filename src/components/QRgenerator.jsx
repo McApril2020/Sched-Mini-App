@@ -1,17 +1,15 @@
 import React from 'react';
 import QRCode from 'react-qr-code';
 
-function QRgenerator({ value }) {
-  if (!value) return null;
+function QRGenerator({ value }) {
+    if (!value) return null;
 
-  const data = JSON.parse(value);
-  console.log(value);
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: '20px' }}>
-      <h2>Your QR Code for {data.subject} Class</h2>
-      <QRCode value={data.link} size={270} />
-    </div>
-  );
+    return (
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: '20px' }}>
+            <h2>Scan this QR to mark attendance</h2>
+            <QRCode value={value} size={270} />
+        </div>
+    );
 }
 
-export default QRgenerator;
+export default QRGenerator;

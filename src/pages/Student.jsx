@@ -15,6 +15,14 @@ function Student() {
     const [initial, setInitial] = useState('');
 
     useEffect(() => {
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            navigate("/");
+        }
+    }, []);
+
+    useEffect(() => {
         const interval = setInterval(() => {
             setCurrentDateTime(new Date());
         }, 1000);
@@ -25,8 +33,16 @@ function Student() {
     useEffect(() => {
         const fetchStudent = async () => {
             try {
-                const res = await axios.get(`http://localhost:5000/student/${user.username}`);
-                console.log(res.data);
+                const token = localStorage.getItem("token");
+
+                const res = await axios.get(
+                    `http://localhost:5000/student/${user.username}`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
                 setStudentInfo(res.data.student)
                 const { fullName } = res.data.student;
                 const ins = fullName
@@ -53,7 +69,9 @@ function Student() {
             confirmButtonText: "Logout"
             }).then((result) => {
             if (result.isConfirmed) {
-               localStorage.removeItem("user"); 
+                localStorage.removeItem("token");
+                localStorage.removeItem("user");
+
                 navigate("/login");
             }
         });
@@ -81,10 +99,35 @@ function Student() {
                     <span className="initial">{initial ? initial : 'L...'}</span>
                 </div>
                 <div className="student-info">
-                    <p>Student No: {studentInfo ? `${studentInfo.username}` : 'Loading...'}</p>
-                    <p>Student Name: {studentInfo ? `${studentInfo.fullName}` : 'Loading...'}</p>
-                    <p>Subject: {studentInfo ? `${studentInfo.subject}` : 'Loading...'}</p>
-                    <p>Class Start: {studentInfo ? `${studentInfo.timeStart}` : 'Loading...'} Class End: {studentInfo ? `${studentInfo.timeEnd}` : 'Loading...'}</p>
+                    <div className="info-row">
+                        <span className="label">Student No</span>
+                        <span className="colon">:</span>
+                        <span className="value">{studentInfo ? studentInfo.username : 'Loading...'}</span>
+                    </div>
+
+                    <div className="info-row">
+                        <span className="label">Student Name</span>
+                        <span className="colon">:</span>
+                        <span className="value">{studentInfo ? studentInfo.fullName : 'Loading...'}</span>
+                    </div>
+
+                    <div className="info-row">
+                        <span className="label">Subject</span>
+                        <span className="colon">:</span>
+                        <span className="value">{studentInfo ? studentInfo.subject : 'Loading...'}</span>
+                    </div>
+
+                    <div className="info-row">
+                        <span className="label">Class Start</span>
+                        <span className="colon">:</span>
+                        <span className="value">{studentInfo ? studentInfo.timeStart : 'Loading...'}</span>
+                    </div>
+
+                    <div className="info-row">
+                        <span className="label">Class End</span>
+                        <span className="colon">:</span>
+                        <span className="value">{studentInfo ? studentInfo.timeEnd : 'Loading...'}</span>
+                    </div>
                 </div>
             </div>
         </>
