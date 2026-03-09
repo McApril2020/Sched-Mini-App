@@ -47,14 +47,12 @@ function Faculty() {
             Swal.fire("No schedule found for this faculty!");
             return;
         }
-
-        
+    
         const inputOptions = {};
-        schedule.forEach((item, index) => {
+        schedule.forEach((item) => {
             inputOptions[item.subject] = `${item.subject} (${item.sched} ${item.timeStart} - ${item.timeEnd})`;
         });
-
-        
+    
         const { value: selectedSubject } = await Swal.fire({
             title: "Select a Subject",
             input: "select",
@@ -62,22 +60,42 @@ function Faculty() {
             inputPlaceholder: "Select a Subject",
             showCancelButton: true,
             inputValidator: (value) => {
-                return new Promise((resolve) => {
-                    if (!value) {
-                        resolve("You need to select a subject!");
-                    } else {
-                        resolve();
-                    }
-                });
+                if (!value) return "You need to select a subject!";
             }
         });
-
+    
         if (selectedSubject) {
-            Swal.fire(`You selected: ${selectedSubject}`);
-            
-            const selectedSchedule = schedule.find(item => item.subject === selectedSubject);
-            console.log("Selected schedule:", selectedSchedule);
-            
+    
+            const selectedSchedule = schedule.find(
+                item => item.subject === selectedSubject
+            );
+    
+            const now = new Date();
+    
+            const start = new Date(`${selectedSchedule.sched}T${selectedSchedule.timeStart}`);
+            const end = new Date(`${selectedSchedule.sched}T${selectedSchedule.timeEnd}`);
+
+            const allowedStart = new Date(start);
+            allowedStart.setMinutes(allowedStart.getMinutes() - 10);
+   
+            if (now < allowedStart) {
+                Swal.fire({
+                    icon: "warning",
+                    title: "Too Early",
+                    text: "The selected subject schedule has not started yet."
+                });
+                return;
+            }
+    
+            if (now > end) {
+                Swal.fire({
+                    icon: "error",
+                    title: "Schedule Finished",
+                    text: "The selected subject schedule has already ended."
+                });
+                return;
+            }
+    
             const qrData = {
                 faculty: `${facultyData.FirstName} ${facultyData.LastName}`,
                 subject: selectedSchedule.subject,
@@ -86,7 +104,7 @@ function Faculty() {
                 timeEnd: selectedSchedule.timeEnd,
                 link: 'https://april-todo-miniapp.netlify.app/'
             };
-            console.log("QR data:", qrData);
+            console.log(qrData);
             setQrValue(JSON.stringify(qrData));
             setShowQR(true);
         }
@@ -112,7 +130,7 @@ function Faculty() {
 
     return (
         <>
-            <div className="navbar">
+            <div className="nav">
                 <h2 className="app-title">Your Daily Sched-APP</h2>
                 <div className="user">
                     <span className='nav-date'>
@@ -126,7 +144,7 @@ function Faculty() {
                             hour12: true
                         })}
                     </span>
-                    <span>{facultyData ? `${facultyData.position} ${facultyData.FirstName} ${facultyData.LastName}` : 'Loading...'}</span>
+                    <span className='prof'>{facultyData ? `${facultyData.position} ${facultyData.FirstName} ${facultyData.LastName}` : 'Loading...'}</span>
                     <span className='logout' onClick={handleLogout}>Logout</span>
                 </div>
             </div>

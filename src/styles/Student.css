@@ -1,0 +1,57 @@
+.container {
+    display: flex;
+    flex-direction: column;   /* stack items vertically */
+    align-items: center;
+    justify-content: center;
+}
+
+.profile {
+    background-color: #FF7070;
+    width: 200px;
+    height: 200px;
+    border-radius: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.initial {
+    color: aliceblue;
+    font-size: 8rem;
+}
+
+.student-info {
+    margin-top: 10px;
+    text-align: center;
+    line-height: 0.8;
+}
+
+p {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: rgb(60, 58, 58);
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    padding: 10px;
+    background-color: #FDACAC;
+}
+
+.nav-date {
+    padding-top: 15px;
+    padding-bottom: 15px;
+    margin-right: 1px;
+    color: white;
+}
+
+.logout {
+
+    cursor: pointer;
+    color: white;
+}
