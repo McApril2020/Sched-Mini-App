@@ -76,6 +76,16 @@ h2 {
     cursor: pointer;
 }
 
+.student-attendance {
+    margin-top: 20px;
+}
+
+.title-attendance {
+    /* font-family: 'Courier New', Courier, monospace; */
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: #4E4A4A;
+}
+
 @media (max-width: 768px) {
     .navbar {
         justify-content: center;   

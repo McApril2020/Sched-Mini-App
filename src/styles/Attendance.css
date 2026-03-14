@@ -1,0 +1,125 @@
+.attendance-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;  
+    align-items: center;      
+    height: 100vh;         
+}
+
+
+.att-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 5px;
+    background-color: #FDACAC;
+}
+
+.att-title {
+    color: whitesmoke;
+}
+
+.content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.btn-att {
+  padding: 17px 40px;
+  border-radius: 10px;
+  border: 0;
+  background-color: #f39090;
+  letter-spacing: 1.5px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  box-shadow: #f39090;
+  color: rgb(64, 63, 63);
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn-att:hover {
+  box-shadow: #e08383 0px 7px 0px 0px;
+}
+
+.btn-att:active {
+  background-color: #f39090;
+  /*50, 168, 80*/
+  box-shadow: #f39090;
+  transform: translateY(5px);
+  transition: 200ms;
+}
+
+.btn-out {
+    margin-top: 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    background-color: #FBEFEF;
+}
+
+.btn-out:hover {
+    font-size: 18px;
+}
+
+.att-class {
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: 90px;
+}
+
+.att-profile {
+    width: 200px;
+    height: 200px;
+    background-color: #FF7070;
+
+    border-radius: 100px;
+}
+
+.att-name {
+    font-size: 30px;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.att-initial {
+    color: aliceblue;
+    font-size: 8rem;
+}
+
+@media (max-width: 768px) {
+    .attendance-page {
+        padding: 10px;
+        height: 100vh; /* still full height */
+    }
+
+    .att-page {
+        padding: 10px;
+        width: 100%;
+    }
+
+    .att-title {
+        font-size: 24px; /* smaller title on mobile */
+    }
+
+    .content {
+        width: 100%;
+    }
+
+    .btn-att {
+        padding: 12px 25px; /* smaller buttons */
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+    .btn-out {
+        font-size: 14px;
+        margin-top: 10px;
+    }
+
+    .att-class {
+        font-size: 50px; /* reduce huge font for mobile */
+        text-align: center;
+    }
+}

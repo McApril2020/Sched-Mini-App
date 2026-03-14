@@ -16,24 +16,45 @@ function Faculty() {
     const [showQR, setShowQR] = useState(false); 
     const [currentDateTime, setCurrentDateTime] = useState(new Date());
 
-    // Redirect if not logged in
+    const [attendanceLog, setAttendanceLog] = useState([]);
+    const [sessionId, setSessionId] = useState("");
+    const token = localStorage.getItem("token");
+
+    useEffect(() => {
+        if (!sessionId) return;
+
+        const fetchAttendance = async () => {
+            try {
+                const res = await axios.get(`https://attendance-api-bmkw.onrender.com/session/${sessionId}/attendance`, {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                setAttendanceLog(res.data.attendance);
+            } catch (err) {
+                console.error("Failed to fetch attendance:", err);
+            }
+        };
+
+        fetchAttendance(); 
+        const interval = setInterval(fetchAttendance, 30000); 
+
+        return () => clearInterval(interval);
+    }, [sessionId, token]);
+
     useEffect(() => {
         const token = localStorage.getItem("token");
         if (!token) navigate("/login");
     }, []);
 
-    // Clock
     useEffect(() => {
         const interval = setInterval(() => setCurrentDateTime(new Date()), 1000);
         return () => clearInterval(interval);
     }, []);
 
-    // Fetch faculty info and schedule
     useEffect(() => {
         const fetchFaculty = async () => {
             try {
                 const token = localStorage.getItem("token");
-                const res = await axios.get(`http://localhost:5000/faculty/${user.id}`, {
+                const res = await axios.get(`https://attendance-api-bmkw.onrender.com/faculty/${user.id}`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 setFacultyData(res.data.faculty);
@@ -45,7 +66,6 @@ function Faculty() {
         fetchFaculty();
     }, [user]);
 
-    // Generate QR
     const handleGenerateQR = async () => {
         if (!schedule || schedule.length === 0) {
             Swal.fire("No schedule found for this faculty!");
@@ -87,7 +107,7 @@ function Faculty() {
         try {
             const token = localStorage.getItem("token");
             const res = await axios.post(
-                `http://localhost:5000/faculty/${user.id}/generate-qr`,
+                `https://attendance-api-bmkw.onrender.com/faculty/${user.id}/generate-qr`,
                 {
                     subject: selectedSchedule.subject,
                     sched: selectedSchedule.sched,
@@ -96,7 +116,7 @@ function Faculty() {
                 },
                 { headers: { Authorization: `Bearer ${token}` } }
             );
-
+            setSessionId(res.data.sessionId);
             setQrValue(res.data.link);
             setShowQR(true);
         } catch (err) {
@@ -140,7 +160,23 @@ function Faculty() {
                         <button className='btn-gen' onClick={handleGenerateQR}>Generate New QR Code</button>
                     </div>
                 )}
+                {attendanceLog.length > 0 ? (
+                    <div className="student-attendance">
+                        <ul>
+                            <h3 className="title-attendance">Student Attendance Log</h3>
+                            {attendanceLog.map(student => (
+                                <li key={student.username}>
+                                    {student.fullName} ({student.username}) - {student.subject} [{student.timeStart} - {student.timeEnd}]
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )
+                 : (
+                    <span>-</span>
+                 )}
             </div>
+            
         </>
     );
 }

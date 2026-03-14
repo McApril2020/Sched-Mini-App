@@ -22,7 +22,7 @@ const router = createBrowserRouter([
         element: <Student />,
     },
     {
-        path: '/login/attendance/:sessionId',
+        path: 'attendance/:sessionId',
         element: <Attendance />,
     },
     {

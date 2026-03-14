@@ -36,7 +36,7 @@ function Student() {
                 const token = localStorage.getItem("token");
 
                 const res = await axios.get(
-                    `http://localhost:5000/student/${user.username}`,
+                    `https://attendance-api-bmkw.onrender.com/student/${user.username}`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`
